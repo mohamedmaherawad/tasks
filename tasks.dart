@@ -223,7 +223,7 @@ class Developer extends StaffEmployee {
 }
 
 void main() {
-  // ==================== Task 1 Test ====================
+  // ==================== Task 1  ====================
   BankAccount acc1 = BankAccount('Mohamed Maher', 'ACC-001', 5000);
   BankAccount acc2 = BankAccount('Sara Ahmed', 'ACC-002', 2000);
 
@@ -239,7 +239,7 @@ void main() {
   print('${acc1.accountHolder} (${acc1.accountNumber}) -> Balance: ${acc1.balance}');
   print('${acc2.accountHolder} (${acc2.accountNumber}) -> Balance: ${acc2.balance}');
 
-  // ==================== Task 2 Test ====================
+  // ==================== Task 2  ====================
   Employee emp1 = Employee('Ali Hassan', 'EMP-101', 12000, 'IT');
   Employee emp2 = Employee('Mona Adel', 'EMP-102', 15000, 'HR');
   Employee emp3 = Employee('Omar Tarek', 'EMP-103', 10000, 'Finance');
@@ -251,7 +251,7 @@ void main() {
   emp2.displayInfo();
   emp3.displayInfo();
 
-  // ==================== Task 3 Test ====================
+  // ==================== Task 3 ====================
   Dog dog = Dog('Max', 3);
   Cat cat = Cat('Luna', 2);
   Bird bird = Bird('Kiwi', 1);
@@ -265,7 +265,7 @@ void main() {
   bird.eat();
   bird.makeSound();
 
-  // ==================== Task 4 Test ====================
+  // ==================== Task 4  ====================
   Student student = Student('Mohamed', 'STU-201', 80);
   student.displayDetails();
 
@@ -276,7 +276,7 @@ void main() {
   student.grade = 150; // Invalid -> error message, not updated
   student.displayDetails();
 
-  // ==================== Task 5 Test ====================
+  // ==================== Task 5 ====================
   Manager manager = Manager('Karim', 'M-01', 25000, 6);
   Developer dev1 = Developer('Salma', 'D-01', 18000, 'Dart/Flutter');
   Developer dev2 = Developer('Youssef', 'D-02', 17500, 'Kotlin');
