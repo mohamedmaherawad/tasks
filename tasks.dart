@@ -1,194 +1,292 @@
-// ==================== Task 1: ====================
-void printWelcome(String name, int age) {
-  print('Welcome $name! You are $age years old.');
-}
+// ==================== Task 1: Bank Account ====================
+class BankAccount {
+  String _accountHolder;
+  String _accountNumber;
+  double _balance;
 
-bool isAdult(int age) {
-  return age >= 18;
-}
+  BankAccount(this._accountHolder, this._accountNumber, double balance)
+      : _balance = balance < 0 ? 0 : balance;
 
-// ==================== Task 2 ====================
-num add(num a, num b) {
-  return a + b;
-}
+  String get accountHolder => _accountHolder;
+  String get accountNumber => _accountNumber;
+  double get balance => _balance;
 
-num subtract(num a, num b) {
-  return a - b;
-}
-
-num multiply(num a, num b) {
-  return a * b;
-}
-
-double divide(num a, num b) {
-  if (b == 0) {
-    print('Error: Cannot divide by zero!');
-    return 0;
-  }
-  return a / b;
-}
-
-// ==================== Task 3: ====================
-double calculateTotal({
-  required double subtotal,
-  double discount = 0,
-  double tax = 0,
-}) {
-  double discountAmount = subtotal * (discount / 100);
-  double afterDiscount = subtotal - discountAmount;
-  double taxAmount = afterDiscount * (tax / 100);
-  return afterDiscount + taxAmount;
-}
-
-// ==================== Task 4: ====================
-double calculateAverage(List<double> marks) {
-  if (marks.isEmpty) return 0;
-
-  double sum = 0;
-  for (double mark in marks) {
-    sum += mark;
-  }
-  return sum / marks.length;
-}
-
-double getHighestMark(List<double> marks) {
-  if (marks.isEmpty) return 0;
-
-  double highest = marks.first;
-  for (double mark in marks) {
-    if (mark > highest) {
-      highest = mark;
+  set accountHolder(String value) {
+    if (value.trim().isEmpty) {
+      print('Error: Account holder name cannot be empty.');
+      return;
     }
+    _accountHolder = value.trim();
   }
-  return highest;
-}
 
-double getLowestMark(List<double> marks) {
-  if (marks.isEmpty) return 0;
-
-  double lowest = marks.first;
-  for (double mark in marks) {
-    if (mark < lowest) {
-      lowest = mark;
+  void deposit(double amount) {
+    if (amount <= 0) {
+      print('Deposit failed: Amount must be greater than zero.');
+      return;
     }
+    _balance += amount;
   }
-  return lowest;
-}
 
-int countPassedStudents(List<double> marks, {double passMark = 50}) {
-  if (marks.isEmpty) return 0;
-
-  int passedCount = 0;
-  for (double mark in marks) {
-    if (mark >= passMark) {
-      passedCount++;
+  void withdraw(double amount) {
+    if (amount <= 0) {
+      print('Withdraw failed: Amount must be greater than zero.');
+      return;
     }
+    if (amount > _balance) {
+      print('Withdraw failed: Insufficient balance.');
+      return;
+    }
+    _balance -= amount;
   }
-  return passedCount;
 }
 
-// ==================== Task 5:  ====================
-int doubleNumber(int n) => n * 2;
+// ==================== Task 2: Employee Management ====================
+class Employee {
+  String _name;
+  String _employeeId;
+  double _salary;
+  String _department;
 
-int squareNumber(int n) {
-  return n * n;
-}
+  Employee(this._name, this._employeeId, double salary, this._department)
+      : _salary = salary < 0 ? 0 : salary;
 
-List<int> processNumbers(List<int> numbers, int Function(int) operation) {
-  List<int> results = [];
-  for (int number in numbers) {
-    results.add(operation(number));
+  String get name => _name;
+  String get employeeId => _employeeId;
+  double get salary => _salary;
+  String get department => _department;
+
+  set salary(double value) {
+    if (value < 0) {
+      print('Error: Salary cannot be negative.');
+      return;
+    }
+    _salary = value;
   }
-  return results;
+
+  void displayInfo() {
+    print(
+      'ID: $_employeeId | Name: $_name | Department: $_department | Salary: $_salary',
+    );
+  }
+
+  void increaseSalary(double amount) {
+    if (amount <= 0) {
+      print('Salary increase failed: Amount must be greater than zero.');
+      return;
+    }
+    _salary += amount;
+  }
 }
 
-// ==================== Task 6:  ====================
-class Student {
+// ==================== Task 3: Animal ====================
+class Animal {
   String name;
   int age;
-  double grade;
 
-  Student(this.name, this.age, this.grade);
+  Animal(this.name, this.age);
+
+  void eat() {
+    print('The animal is eating.');
+  }
+
+  void makeSound() {
+    print('Some animal sound.');
+  }
 }
 
-// ==================== Task 7:  ====================
-class Product {
-  String name;
-  double price;
-  int quantity;
-  String? category;
+class Dog extends Animal {
+  Dog(super.name, super.age);
 
-  Product({
-    required this.name,
-    required this.price,
-    required this.quantity,
-    this.category,
-  });
+  @override
+  void makeSound() {
+    print('Woof Woof');
+  }
+}
+
+class Cat extends Animal {
+  Cat(super.name, super.age);
+
+  @override
+  void makeSound() {
+    print('Meow');
+  }
+}
+
+class Bird extends Animal {
+  Bird(super.name, super.age);
+
+  @override
+  void makeSound() {
+    print('Tweet Tweet');
+  }
+}
+
+// ==================== Task 4: Student Class ====================
+class Student {
+  String _name;
+  String _studentId;
+  double _grade;
+
+  Student(this._name, this._studentId, double grade)
+      : _grade = (grade >= 0 && grade <= 100) ? grade : 0;
+
+  String get name => _name;
+  String get studentId => _studentId;
+  double get grade => _grade;
+
+  set name(String value) {
+    if (value.trim().isEmpty) {
+      print('Error: Student name cannot be empty.');
+      return;
+    }
+    _name = value.trim();
+  }
+
+  set grade(double value) {
+    if (value < 0 || value > 100) {
+      print('Error: Grade must be between 0 and 100.');
+      return;
+    }
+    _grade = value;
+  }
+
+  void displayDetails() {
+    print('ID: $_studentId | Name: $_name | Grade: $_grade');
+  }
+}
+
+// ==================== Task 5: Employee ====================
+class StaffEmployee {
+  String name;
+  String employeeId;
+  double _salary;
+
+  StaffEmployee(this.name, this.employeeId, double salary)
+      : _salary = salary < 0 ? 0 : salary;
+
+  double get salary => _salary;
+
+  set salary(double value) {
+    if (value < 0) {
+      print('Error: Salary cannot be negative.');
+      return;
+    }
+    _salary = value;
+  }
+
+  void displayRole() {
+    print('I am an Employee');
+  }
+
+  void displayInfo() {
+    print('ID: $employeeId | Name: $name | Salary: $_salary');
+  }
+}
+
+class Manager extends StaffEmployee {
+  int teamSize;
+
+  Manager(super.name, super.employeeId, super.salary, this.teamSize);
+
+  @override
+  void displayRole() {
+    print('I am a Manager');
+  }
+
+  @override
+  void displayInfo() {
+    super.displayInfo();
+    print('Team Size: $teamSize');
+  }
+}
+
+class Developer extends StaffEmployee {
+  String programmingLanguage;
+
+  Developer(
+    super.name,
+    super.employeeId,
+    super.salary,
+    this.programmingLanguage,
+  );
+
+  @override
+  void displayRole() {
+    print('I am a Developer');
+  }
+
+  @override
+  void displayInfo() {
+    super.displayInfo();
+    print('Programming Language: $programmingLanguage');
+  }
 }
 
 void main() {
-  // ==================== Task 1 ====================
-  String name = 'Ahmed';
-  int age = 20;
-  printWelcome(name, age);
-  print('Is adult: ${isAdult(age)}');
+  // ==================== Task 1 Test ====================
+  BankAccount acc1 = BankAccount('Mohamed Maher', 'ACC-001', 5000);
+  BankAccount acc2 = BankAccount('Sara Ahmed', 'ACC-002', 2000);
 
-  // ==================== Task 2 ====================
-  print('Add: ${add(10, 5)}');
-  print('Subtract: ${subtract(10, 5)}');
-  print('Multiply: ${multiply(10, 5)}');
-  print('Divide: ${divide(10, 5)}');
-  divide(10, 0);
+  acc1.deposit(1500);
+  acc1.withdraw(2000);
+  acc1.withdraw(10000); // Rejected
+  acc1.deposit(-50); // Rejected
 
-  // ==================== Task 3 ====================
-  print(calculateTotal(subtotal: 1000));
-  print(
-    calculateTotal(
-      subtotal: 1000,
-      discount: 10,
-    ),
-  );
-  print(
-    calculateTotal(
-      subtotal: 1000,
-      discount: 10,
-      tax: 14,
-    ),
-  );
+  acc2.deposit(500);
+  acc2.withdraw(700);
+  acc2.accountHolder = 'Sara Hassan';
 
-  // ==================== Task 4 ====================
-  List<double> marks = [85.0, 42.0, 91.5, 50.0, 67.0, 38.5, 76.0];
-  print('Average: ${calculateAverage(marks)}');
-  print('Highest: ${getHighestMark(marks)}');
-  print('Lowest: ${getLowestMark(marks)}');
-  print('Passed: ${countPassedStudents(marks)}');
-  print('Empty list average: ${calculateAverage([])}');
+  print('${acc1.accountHolder} (${acc1.accountNumber}) -> Balance: ${acc1.balance}');
+  print('${acc2.accountHolder} (${acc2.accountNumber}) -> Balance: ${acc2.balance}');
 
-  // ==================== Task 5 ====================
-  List<int> numbers = [1, 2, 3, 4, 5];
-  print(processNumbers(numbers, doubleNumber));
-  print(processNumbers(numbers, squareNumber));
+  // ==================== Task 2 Test ====================
+  Employee emp1 = Employee('Ali Hassan', 'EMP-101', 12000, 'IT');
+  Employee emp2 = Employee('Mona Adel', 'EMP-102', 15000, 'HR');
+  Employee emp3 = Employee('Omar Tarek', 'EMP-103', 10000, 'Finance');
 
-  // ==================== Task 6 ====================
-  Student s1 = Student('Mohamed', 21, 92.5);
-  Student s2 = Student('Salma', 20, 88.0);
-  Student s3 = Student('Omar', 22, 79.5);
-  print('Student 1: ${s1.name}, Age: ${s1.age}, Grade: ${s1.grade}');
-  print('Student 2: ${s2.name}, Age: ${s2.age}, Grade: ${s2.grade}');
-  print('Student 3: ${s3.name}, Age: ${s3.age}, Grade: ${s3.grade}');
+  emp1.increaseSalary(2500);
+  emp2.salary = -1000; // Rejected
 
-  // ==================== Task 7 ====================
-  Product p1 = Product(
-    name: 'Laptop',
-    price: 25000,
-    quantity: 3,
-    category: 'Electronics',
-  );
-  Product p2 = Product(
-    name: 'Notebook',
-    price: 45,
-    quantity: 20,
-  );
-  print('Product 1: ${p1.name}, ${p1.price}, ${p1.quantity}, ${p1.category}');
-  print('Product 2: ${p2.name}, ${p2.price}, ${p2.quantity}, ${p2.category}');
+  emp1.displayInfo();
+  emp2.displayInfo();
+  emp3.displayInfo();
+
+  // ==================== Task 3 Test ====================
+  Dog dog = Dog('Max', 3);
+  Cat cat = Cat('Luna', 2);
+  Bird bird = Bird('Kiwi', 1);
+
+  dog.eat();
+  dog.makeSound();
+
+  cat.eat();
+  cat.makeSound();
+
+  bird.eat();
+  bird.makeSound();
+
+  // ==================== Task 4 Test ====================
+  Student student = Student('Mohamed', 'STU-201', 80);
+  student.displayDetails();
+
+  student.name = 'Mohamed Maher';
+  student.grade = 92;
+  student.displayDetails();
+
+  student.grade = 150; // Invalid -> error message, not updated
+  student.displayDetails();
+
+  // ==================== Task 5 Test ====================
+  Manager manager = Manager('Karim', 'M-01', 25000, 6);
+  Developer dev1 = Developer('Salma', 'D-01', 18000, 'Dart/Flutter');
+  Developer dev2 = Developer('Youssef', 'D-02', 17500, 'Kotlin');
+
+  manager.displayInfo();
+  manager.displayRole();
+
+  dev1.displayInfo();
+  dev1.displayRole();
+
+  dev2.displayInfo();
+  dev2.displayRole();
 }
